@@ -1,0 +1,68 @@
+{
+  "brand": "AQUANEX",
+  "tagline": "منصة واحدة للسباحين والمدربين والمسابح",
+  "nav": {
+    "directory": "الدليل",
+    "bookings": "حجوزاتي",
+    "rentals": "الكراء",
+    "coach": "طلبات الحجز",
+    "pool": "طلبات الكراء",
+    "admin": "الإدارة",
+    "login": "الدخول",
+    "logout": "خروج"
+  },
+  "level": {
+    "beginner": "مبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
+  },
+  "kind": {
+    "public": "عمومي",
+    "private": "خاص"
+  },
+  "booking": {
+    "requested": "بانتظار التأكيد",
+    "confirmed": "مؤكد",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى",
+    "completed": "مكتمل",
+    "no_show": "غياب"
+  },
+  "rental": {
+    "requested": "مطلوب",
+    "confirmed": "مؤكد، قطعة محجوزة",
+    "handed_over": "عند المستأجر",
+    "returned": "أُرجع، بانتظار الفحص",
+    "closed": "مغلق",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى"
+  },
+  "errors": {
+    "session_full": "الحصة ممتلئة، لا يمكن تجاوز السعة",
+    "session_started": "هذه الحصة بدأت أو انتهت",
+    "session_not_started": "لا يُسجَّل الحضور قبل بدء الحصة",
+    "time_conflict": "لديك حجز آخر في نفس الوقت",
+    "out_of_stock": "لا توجد قطعة متاحة حالياً",
+    "already_requested": "لديك طلب قائم لهذا النوع",
+    "inspection_note_required": "اكتب ملاحظة تصف التلف أو الفقدان",
+    "invalid_transition": "هذا الإجراء لم يعد ممكناً في الحالة الحالية",
+    "forbidden": "غير مصرّح لك بهذا الإجراء",
+    "not_authenticated": "سجّل الدخول أولاً",
+    "unknown": "حدث خطأ غير متوقع، حاول مجدداً",
+    "guardian_consent_required": "موافقة الوليّ إلزامية",
+    "child_age_out_of_range": "عمر الطفل يجب أن يكون بين 3 و17 سنة",
+    "too_many_children": "الحد الأقصى 6 أطفال لكل حساب",
+    "adult_account_required": "تسجيل الأطفال متاح لحسابات البالغين فقط",
+    "age_not_in_group_range": "عمر الطفل خارج فئة هذا الفوج",
+    "group_full": "الفوج ممتلئ",
+    "already_enrolled": "للطفل تسجيل قائم في فوج",
+    "group_not_found": "الفوج غير متاح"
+  },
+  "enrollment": {
+    "requested": "بانتظار قبول المسبح",
+    "active": "مسجّل",
+    "rejected": "مرفوض",
+    "ended": "منتهٍ",
+    "cancelled": "ملغى"
+  }
+}
