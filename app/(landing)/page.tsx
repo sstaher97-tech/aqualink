@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/session";
 import { HeroPool } from "@/components/HeroPool";
 import { SearchBlock } from "@/components/SearchBlock";
 import { PoolCard, type PoolRow } from "@/components/PoolCard";
+import { AppDownload } from "@/components/AppDownload";
 
 export const dynamic = "force-dynamic";
 
@@ -67,7 +68,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
             </ol>
             <div className="row" style={{ marginTop: 22 }}>
               <Link className="btn p" href="/guardian">سجّل طفلك</Link>
-              <Link className="btn" href="/kid/login">دخول السبّاح</Link>
+              <AppDownload />
+              <Link className="btn" href="/kid/login">دخول السبّاح من المتصفح</Link>
             </div>
           </div>
           <div className="member" aria-hidden="true">

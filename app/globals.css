@@ -206,3 +206,5 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .pool-card .ph{position:relative}
 .demo-tag{position:absolute;top:12px;inset-inline-start:12px;z-index:1;background:#0a2a4ae6;color:#fff;font-size:12px;border-radius:99px;padding:3px 10px}
 .pool-card .next{font-size:14px;color:var(--lane-strong);font-weight:500}
+.app-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--tile),var(--card))}
+.app-panel>div{max-width:62ch;display:grid;gap:6px}

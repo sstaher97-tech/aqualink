@@ -1,4 +1,5 @@
 import { kidLogin } from "./actions";
+import { AppDownload } from "@/components/AppDownload";
 
 type Search = Promise<{ err?: string }>;
 export default async function KidLogin({ searchParams }: { searchParams: Search }) {
@@ -16,6 +17,9 @@ export default async function KidLogin({ searchParams }: { searchParams: Search 
         <div><label htmlFor="code">الرمز</label><input id="code" name="code" dir="ltr" required autoComplete="current-password" placeholder="XXXX-XXXX" autoCapitalize="characters" /></div>
         <button className="btn p" type="submit">دخول</button>
       </form>
+      <div style={{ marginTop: 28, display: "grid", justifyItems: "center", gap: 8 }}>
+        <AppDownload />
+      </div>
     </div>
   );
 }

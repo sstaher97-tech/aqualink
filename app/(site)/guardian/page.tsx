@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/session";
 import { m } from "@/lib/i18n";
 import { fmtTime } from "@/lib/kidcode";
 import { AddChildForm, ResetCodeButton } from "@/components/ChildForms";
+import { AppDownload } from "@/components/AppDownload";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function Guardian() {
     <>
       <h1>أطفالي</h1>
       <p className="meta">سجّل طفلك، ثم أعطه معرّف الدخول ورمزه ليفتح تطبيق السبّاح على هاتفه: <span dir="ltr">/kid</span></p>
+      <div style={{ marginTop: 16 }}><AppDownload variant="panel" /></div>
       <div className="two" style={{ marginTop: 16 }}>
         <div className="list" style={{ alignContent: "start" }}>
           {(kids ?? []).length === 0 && <div className="empty">لم تسجّل أي طفل بعد.</div>}

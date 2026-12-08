@@ -35,6 +35,7 @@ export function SiteFooter() {
         <span>© {new Date().getFullYear()} AquaLink</span>
         <Link href="/pools">دليل المسابح</Link>
         <Link href="/login">الدخول</Link>
+        <a href="https://github.com/sstaher97-tech/aqualink/releases/download/android-latest/AquaLink-Swimmer.apk">تطبيق أندرويد</a>
         <span className="sp">منصة السباحة في الجزائر، 69 ولاية</span>
       </div>
     </footer>
