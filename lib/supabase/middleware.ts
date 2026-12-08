@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, supabaseConfigured } from "@/lib/env";
 
 // Which role may open which area. This only routes users; the database (RLS + functions) is the real guard.
 const AREAS: Record<string, string[]> = {
@@ -12,10 +13,24 @@ const AREAS: Record<string, string[]> = {
 };
 
 export async function updateSession(request: NextRequest) {
+  // Never take the whole site down: without configuration, let pages render their setup notice.
+  if (!supabaseConfigured()) {
+    console.error("AquaLink: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY missing at build time");
+    return NextResponse.next({ request });
+  }
+  try {
+    return await guard(request);
+  } catch (e) {
+    console.error("AquaLink middleware error", e);
+    return NextResponse.next({ request });   // pages still check the session themselves
+  }
+}
+
+async function guard(request: NextRequest) {
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
     {
       cookies: {
         getAll: () => request.cookies.getAll(),

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { currentUser } from "@/lib/session";
 import { m } from "@/lib/i18n";
+import { supabaseConfigured } from "@/lib/env";
+import { SetupNotice } from "@/components/SetupNotice";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  if (!supabaseConfigured()) return <main><SetupNotice /></main>;
   const { user, role } = await currentUser();
   return (
     <>
