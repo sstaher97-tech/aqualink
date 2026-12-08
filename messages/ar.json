@@ -56,7 +56,9 @@
     "age_not_in_group_range": "عمر الطفل خارج فئة هذا الفوج",
     "group_full": "الفوج ممتلئ",
     "already_enrolled": "للطفل تسجيل قائم في فوج",
-    "group_not_found": "الفوج غير متاح"
+    "group_not_found": "الفوج غير متاح",
+    "operator_not_found": "لا يوجد حساب بهذا البريد. اطلب من المسيّر تسجيل الدخول مرة واحدة أولاً",
+    "name_required": "اسم المسبح مطلوب"
   },
   "enrollment": {
     "requested": "بانتظار قبول المسبح",
