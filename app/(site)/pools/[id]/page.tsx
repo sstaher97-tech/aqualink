@@ -54,7 +54,9 @@ export default async function PoolPage({ params, searchParams }: { params: P; se
           <div className="row" style={{ alignItems: "start" }}>
             <div>
               <h1>{pool.name}</h1>
-              <p className="meta" style={{ fontSize: 16, marginTop: 6 }}>{pool.address ? `${pool.address}، ` : ""}{pool.wilaya}</p>
+              <p className="meta" style={{ fontSize: 16, marginTop: 6 }}>{pool.address ? `${pool.address}، ` : ""}{pool.wilaya}{" "}
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pool.name} ${pool.wilaya} الجزائر`)}`} target="_blank" rel="noopener">على الخريطة</a></p>
+              {pool.demo && <p className="chip" style={{ marginTop: 8 }}>بيانات تجريبية للعرض</p>}
             </div>
             {pool.verified && <span className="sp"><Verified label="منشأة موثّقة" /></span>}
           </div>

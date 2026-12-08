@@ -14,7 +14,7 @@ export default async function Pools({ searchParams }: { searchParams: Search }) 
   const w = wilayas.find((x) => String(x.code) === sp.wilaya);
 
   let q = supabase.from("pool_directory")
-    .select("id, name, wilaya, kind, lanes, verified, opening_hours, cover_path, upcoming_sessions, groups")
+    .select("id, name, wilaya, kind, lanes, verified, opening_hours, cover_path, upcoming_sessions, groups, demo, min_price, next_session_at")
     .order("verified", { ascending: false }).order("name");
   if (w) q = q.eq("wilaya_code", w.code);
   if (sp.q?.trim()) q = q.ilike("name", `%${sp.q.trim().replace(/[%_]/g, "")}%`);

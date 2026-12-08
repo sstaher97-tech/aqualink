@@ -36,7 +36,7 @@ export default async function Guardian() {
                 {last && <div className="meta">آخر نتيجة: {last.event} في {fmtTime(last.time_ms)}</div>}
                 <label style={{ marginTop: 10 }}>معرّف الدخول</label><div className="cred">{k.login_id}</div>
                 {!k.user_id && <div className="flash wait">حساب التطبيق لم يُنشأ بعد. اضغط «رمز دخول جديد».</div>}
-                <div className="row"><ResetCodeButton childId={k.id} /><Link className="btn" href={`/guardian/groups?child=${k.id}`}>الأفواج</Link></div>
+                <div className="row"><ResetCodeButton childId={k.id} /><Link className="btn" href={`/guardian/card/${k.id}`}>البطاقة</Link><Link className="btn" href={`/guardian/groups?child=${k.id}`}>الأفواج</Link></div>
               </div>
             );
           })}

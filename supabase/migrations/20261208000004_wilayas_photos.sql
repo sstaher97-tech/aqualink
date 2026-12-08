@@ -2,7 +2,7 @@
 -- richer facility pages and facility photos in Supabase Storage.
 
 -- ───────────────────────── Wilayas ─────────────────────────
-create table public.wilayas (
+create table if not exists public.wilayas (
   code    smallint primary key check (code between 1 and 99),
   name_ar text not null unique,
   name_fr text not null unique
@@ -76,19 +76,21 @@ insert into public.wilayas(code, name_ar, name_fr) values
  (66,'مسعد','Messaad'),
  (67,'قصر البخاري','Ksar El Boukhari'),
  (68,'بوسعادة','Bou Saâda'),
- (69,'الأبيض سيدي الشيخ','El Abiodh Sidi Cheikh');
+ (69,'الأبيض سيدي الشيخ','El Abiodh Sidi Cheikh')
+on conflict (code) do update set name_ar = excluded.name_ar, name_fr = excluded.name_fr;
 alter table public.wilayas enable row level security;
+drop policy if exists wilayas_read on public.wilayas;
 create policy wilayas_read on public.wilayas for select using (true);
 revoke insert, update, delete on public.wilayas from anon, authenticated;
 
 -- ───────────────────────── Facility details ─────────────────────────
 alter table public.facilities
-  add column wilaya_code smallint references public.wilayas(code),
-  add column description text check (char_length(description) <= 800),
-  add column address text check (char_length(address) <= 160);
+  add column if not exists wilaya_code smallint references public.wilayas(code),
+  add column if not exists description text check (char_length(description) <= 800),
+  add column if not exists address text check (char_length(address) <= 160);
 update public.facilities f set wilaya_code = w.code
   from public.wilayas w where f.wilaya = w.name_ar or lower(f.wilaya) = lower(w.name_fr);
-create index on public.facilities (wilaya_code);
+create index if not exists facilities_wilaya_code_idx on public.facilities (wilaya_code);
 
 -- keep the readable wilaya name in step with its code
 create or replace function public.sync_facility_wilaya() returns trigger
@@ -103,11 +105,12 @@ begin
   new.updated_at := now();
   return new;
 end $$;
+drop trigger if exists facilities_wilaya on public.facilities;
 create trigger facilities_wilaya before insert or update on public.facilities
   for each row execute function public.sync_facility_wilaya();
 
 -- ───────────────────────── Facility photos ─────────────────────────
-create table public.facility_photos (
+create table if not exists public.facility_photos (
   id          uuid primary key default gen_random_uuid(),
   facility_id uuid not null references public.facilities(id) on delete cascade,
   path        text not null unique,            -- object path in the facility-photos bucket: <facility_id>/<file>
@@ -116,11 +119,15 @@ create table public.facility_photos (
   created_at  timestamptz not null default now(),
   check (split_part(path, '/', 1) = facility_id::text)
 );
-create index on public.facility_photos (facility_id, sort);
+create index if not exists facility_photos_sort_idx on public.facility_photos (facility_id, sort);
 alter table public.facility_photos enable row level security;
-create policy photos_read   on public.facility_photos for select using (true);
+drop policy if exists photos_read on public.facility_photos;
+create policy photos_read on public.facility_photos for select using (true);
+drop policy if exists photos_insert on public.facility_photos;
 create policy photos_insert on public.facility_photos for insert with check (public.is_staff_of(facility_id));
+drop policy if exists photos_update on public.facility_photos;
 create policy photos_update on public.facility_photos for update using (public.is_staff_of(facility_id)) with check (public.is_staff_of(facility_id));
+drop policy if exists photos_delete on public.facility_photos;
 create policy photos_delete on public.facility_photos for delete using (public.is_staff_of(facility_id));
 
 -- Storage bucket: public read. Uploads go through the server (service role) only after the
@@ -137,7 +144,8 @@ exception when others then
 end $do$;
 
 -- ───────────────────────── Public directory view ─────────────────────────
-create or replace view public.pool_directory with (security_invoker = false) as
+drop view if exists public.pool_directory;
+create view public.pool_directory with (security_invoker = false) as
   select f.id, f.name, f.wilaya, f.wilaya_code, f.commune, f.kind, f.opening_hours, f.lanes, f.notice,
          f.description, f.address, f.verified,
          (select p.path from public.facility_photos p where p.facility_id = f.id order by p.sort, p.created_at limit 1) as cover_path,

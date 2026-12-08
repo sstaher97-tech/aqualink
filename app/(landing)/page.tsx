@@ -10,7 +10,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
   const sp = await searchParams;
   const { supabase } = await currentUser();
   const { data } = await supabase.from("pool_directory")
-    .select("id, name, wilaya, wilaya_code, kind, lanes, verified, opening_hours, cover_path, upcoming_sessions, groups")
+    .select("id, name, wilaya, wilaya_code, kind, lanes, verified, opening_hours, cover_path, upcoming_sessions, groups, demo, min_price, next_session_at")
     .order("verified", { ascending: false }).order("upcoming_sessions", { ascending: false }).limit(60);
   const pools = (data ?? []) as (PoolRow & { wilaya_code: number | null })[];
   const byWilaya = new Map<number, { name: string; n: number }>();
@@ -48,7 +48,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           <Link href="/pools" className="sp">كل المسابح</Link>
         </div>
         {pools.length
-          ? <div className="pools">{pools.slice(0, 6).map((p) => <PoolCard key={p.id} p={p} />)}</div>
+          ? <>{pools.some((p) => p.demo) && <p className="meta" style={{ marginBottom: 14 }}>المسابح المعلَّمة «تجريبي» بيانات للعرض والتجربة، وستُحذف عند إطلاق المنصة.</p>}
+              <div className="pools">{pools.slice(0, 6).map((p) => <PoolCard key={p.id} p={p} />)}</div></>
           : <div className="empty">لم تُسجَّل مسابح بعد. المسابح تُضاف من لوحة الإدارة.</div>}
       </section>
 

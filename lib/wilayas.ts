@@ -1,12 +1,6 @@
-import "server-only";
-import { cache } from "react";
-import { supabaseServer } from "@/lib/supabase/server";
-
-export type Wilaya = { code: number; name_ar: string; name_fr: string };
-/** The 69 wilayas, read once per request. */
-export const getWilayas = cache(async (): Promise<Wilaya[]> => {
-  const supabase = await supabaseServer();
-  const { data } = await supabase.from("wilayas").select("code, name_ar, name_fr").order("code");
-  return (data ?? []) as Wilaya[];
-});
+import { WILAYAS, type Wilaya } from "@/lib/wilayas-data";
+export type { Wilaya };
+/** The 69 wilayas, from the app itself (the database holds the same list for references). */
+export async function getWilayas(): Promise<Wilaya[]> { return WILAYAS; }
 export const wilayaLabel = (w: Wilaya) => `${String(w.code).padStart(2, "0")} ${w.name_ar}`;
+export const wilayaByCode = (c: number | string | null | undefined) => WILAYAS.find((w) => String(w.code) === String(c));
