@@ -2,6 +2,16 @@
 -- (card, weekly program, group, profile, results). A child's data is visible only to
 -- the child, their guardians, their group's coach, the facility staff and admins.
 
+-- ───────────────────────── Platform settings ─────────────────────────
+-- Read only by SECURITY DEFINER functions; no client policies, so the API cannot read or change it.
+create table public.app_settings (
+  key   text primary key,
+  value text not null
+);
+alter table public.app_settings enable row level security;
+revoke all on public.app_settings from anon, authenticated;
+insert into public.app_settings(key, value) values ('kid_login_domain', 'kids.aqualink.dz');
+
 -- ───────────────────────── Children & guardians ─────────────────────────
 create table public.child_profiles (
   id          uuid primary key default gen_random_uuid(),
@@ -113,7 +123,7 @@ create or replace function public.register_child(p_full_name text, p_birth_year 
   language plpgsql security definer set search_path = public as $$
 declare v_year int := extract(year from now() at time zone 'Africa/Algiers');
         v_no text; v_login text; v_id uuid;
-        v_domain text := coalesce(nullif(current_setting('app.kid_login_domain', true),''), 'kids.aquanex.local');
+        v_domain text := coalesce((select value from public.app_settings where key = 'kid_login_domain'), 'kids.aquanex.local');
 begin
   if auth.uid() is null then raise exception 'not_authenticated' using errcode='42501'; end if;
   if public.my_role() is distinct from 'learner' then raise exception 'adult_account_required' using errcode='42501'; end if;

@@ -32,7 +32,7 @@
 
 1. أنشئ مشروعاً على [supabase.com](https://supabase.com) (باسم العميل).
 2. نفّذ ملفات `supabase/migrations/` بالترتيب (0001 ثم 0002 ثم 0003) في SQL Editor، ثم `supabase/seed.sql` لبيانات العرض.
-   ثم حدّد نطاق معرّفات الأطفال: `alter database postgres set app.kid_login_domain = 'kids.example.dz';` ويجب أن يطابق `KID_LOGIN_DOMAIN`.
+   نطاق معرّفات الأطفال في جدول `app_settings` (القيمة الافتراضية `kids.aqualink.dz`). لتغييره: `update app_settings set value = 'النطاق' where key = 'kid_login_domain';`
 3. انسخ `.env.example` إلى `.env.local` وضع فيه رابط المشروع ومفتاح anon ومفتاح service role (يُستعمل في الخادم فقط لإنشاء حسابات الأطفال).
 4. في Supabase → Authentication → URL Configuration أضف `http://localhost:3000/auth/callback`.
 5. `npm install` ثم `npm run dev`.

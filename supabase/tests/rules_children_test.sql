@@ -17,7 +17,7 @@ grant execute on function pg_temp.as_user(text), pg_temp.expect_error(text,text,
 insert into auth.users(id, raw_user_meta_data) values
  ('00000000-0000-0000-0000-0000000000b1','{"full_name":"Guardian One"}'),
  ('00000000-0000-0000-0000-0000000000b2','{"full_name":"Guardian Two"}');
-set app.kid_login_domain = 'kids.example.dz';
+update public.app_settings set value = 'kids.example.dz' where key = 'kid_login_domain';
 create temp table kid(id uuid, member_no text, login_id text);
 create temp table kid2(id uuid, member_no text, login_id text);
 grant all on kid, kid2 to authenticated;
