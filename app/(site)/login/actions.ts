@@ -1,25 +1,57 @@
 "use server";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 import { supabaseServer } from "@/lib/supabase/server";
+import { siteOrigin, safeNext } from "@/lib/origin";
 
-export async function sendLink(form: FormData) {
-  const email = String(form.get("email") ?? "").trim();
-  const fullName = String(form.get("full_name") ?? "").trim().slice(0, 80);
-  const next = String(form.get("next") ?? "/");
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect(`/login?err=${encodeURIComponent("بريد إلكتروني غير صالح")}`);
-  // the site's own address, from the request: no NEXT_PUBLIC_SITE_URL needed
-  const h = await headers();
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
+const back = (mode: string, q: Record<string, string>): never =>
+  redirect(`/login?${new URLSearchParams({ mode, ...q }).toString()}`);
+
+function authError(msg = ""): string {
+  if (/invalid login credentials/i.test(msg)) return "البريد أو كلمة المرور غير صحيحة";
+  if (/email not confirmed/i.test(msg)) return "أكّد بريدك أولاً: افتح الرسالة التي وصلتك واضغط الرابط";
+  if (/already registered|already exists/i.test(msg)) return "هذا البريد مسجّل. ادخل بكلمة مرورك أو استرجعها";
+  if (/rate limit|too many/i.test(msg)) return "محاولات كثيرة. انتظر دقائق ثم أعد المحاولة";
+  if (/password/i.test(msg)) return "كلمة المرور ضعيفة: 8 أحرف على الأقل";
+  return "تعذّر الإجراء، حاول بعد قليل";
+}
+const validEmail = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+
+export async function signIn(form: FormData) {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const password = String(form.get("password") ?? "");
+  const next = safeNext(form.get("next"));
+  if (!validEmail(email) || !password) back("in", { err: "اكتب البريد وكلمة المرور", next });
   const supabase = await supabaseServer();
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`,
-      data: fullName ? { full_name: fullName } : undefined,
-    },
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) back("in", { err: authError(error.message), next, email });
+  const { data: p } = await supabase.from("profiles").select("role").eq("id", data.user!.id).single();
+  if (p?.role === "child") redirect("/kid");
+  redirect(next);
+}
+
+export async function signUp(form: FormData) {
+  const name = String(form.get("full_name") ?? "").trim().slice(0, 80);
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const password = String(form.get("password") ?? "");
+  const next = safeNext(form.get("next"));
+  if (name.length < 2) back("up", { err: "اكتب اسمك الكامل", next });
+  if (!validEmail(email)) back("up", { err: "بريد إلكتروني غير صالح", next });
+  if (password.length < 8) back("up", { err: "كلمة المرور 8 أحرف على الأقل", next });
+  if (password !== String(form.get("password2") ?? "")) back("up", { err: "كلمتا المرور غير متطابقتين", next });
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.auth.signUp({
+    email, password,
+    options: { data: { full_name: name }, emailRedirectTo: `${await siteOrigin()}/auth/callback?next=${encodeURIComponent(next)}` },
   });
-  if (error) redirect(`/login?err=${encodeURIComponent("تعذّر إرسال الرابط، حاول بعد قليل")}`);
-  redirect("/login?sent=1");
+  if (error) back("up", { err: authError(error.message), next });
+  if (data.session) redirect(next);                 // email confirmation turned off: signed in at once
+  back("in", { sent: "confirm", email });           // confirmation on: wait for the email
+}
+
+export async function forgotPassword(form: FormData) {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!validEmail(email)) back("reset", { err: "اكتب بريدك الإلكتروني" });
+  const supabase = await supabaseServer();
+  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${await siteOrigin()}/auth/callback?next=/account/password` });
+  back("in", { sent: "reset", email });             // same answer whether or not the account exists
 }
