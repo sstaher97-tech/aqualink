@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AquaLink" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/water</item>
+        <item name="android:navigationBarColor">@color/water</item>
+        <item name="android:windowBackground">@color/water</item>
+        <item name="android:colorAccent">@color/lane</item>
+    </style>
+</resources>
