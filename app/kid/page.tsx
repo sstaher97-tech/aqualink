@@ -12,7 +12,7 @@ export default async function KidCard() {
     <>
       <h1>بطاقتي</h1>
       <div className="mcard">
-        <div className="row"><b style={{ fontSize: 18 }}>AQUANEX</b><span className="sp lt">بطاقة سبّاح {group?.season ?? ""}</span></div>
+        <div className="row"><img src="/logo-128.png" alt="" width={40} height={40} /><b style={{ fontSize: 18 }}>AquaLink</b><span className="sp lt">بطاقة سبّاح {group?.season ?? ""}</span></div>
         <div style={{ marginTop: 16, fontSize: 23, fontWeight: 700 }}>{child.full_name}</div>
         <div className="lt">{group ? `${group.name} · ${m.level[group.level]}` : "غير مسجّل في فوج بعد"}</div>
         <div className="lt">{group?.facility.name}</div>

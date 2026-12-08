@@ -5,7 +5,7 @@ a{color:var(--turq)}
 button,input,select,textarea{font:inherit;color:inherit}
 .top{background:var(--navy);color:#fff;padding:12px max(4vw,16px)}
 .top nav{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.top a{color:#cfe3ef;text-decoration:none}.top .brand{color:#fff;font-weight:700;font-size:20px;margin-inline-end:auto}
+.top a{color:#cfe3ef;text-decoration:none}.top .brand{color:#fff;font-weight:700;font-size:20px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}.top .brand img{display:block}
 main{max-width:1100px;margin:auto;padding:24px max(4vw,16px) 64px}
 h1{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 6px}
 .meta{color:var(--mute);font-size:14px}

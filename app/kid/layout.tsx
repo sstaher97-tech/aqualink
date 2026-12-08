@@ -2,7 +2,7 @@ import "./kid.css";
 import type { Metadata } from "next";
 import { KidNav } from "./nav";
 
-export const metadata: Metadata = { title: "AQUANEX سبّاح", manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "AQUANEX", statusBarStyle: "black-translucent" } };
+export const metadata: Metadata = { title: "AquaLink سبّاح", manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "AquaLink", statusBarStyle: "black-translucent" } };
 
 export default function KidLayout({ children }: { children: React.ReactNode }) {
   return (

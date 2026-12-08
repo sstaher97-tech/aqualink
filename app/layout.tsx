@@ -2,7 +2,12 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { m, locale, dir } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "AQUANEX", description: m.tagline, manifest: "/manifest.webmanifest" };
+export const metadata: Metadata = {
+  title: { default: "AquaLink", template: "%s · AquaLink" },
+  description: m.tagline,
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+};
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a2540" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

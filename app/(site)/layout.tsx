@@ -8,7 +8,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <header className="top">
         <nav aria-label="القائمة الرئيسية">
-          <Link href="/" className="brand">{m.brand}</Link>
+          <Link href="/" className="brand"><img src="/logo-128.png" alt="" width={40} height={40} />{m.brand}</Link>
           <Link href="/">{m.nav.directory}</Link>
           {role === "learner" && <><Link href="/guardian">أطفالي</Link><Link href="/learner/bookings">{m.nav.bookings}</Link><Link href="/learner/rentals">{m.nav.rentals}</Link></>}
           {role === "coach" && <><Link href="/coach/requests">{m.nav.coach}</Link><Link href="/coach/groups">أفواجي</Link></>}

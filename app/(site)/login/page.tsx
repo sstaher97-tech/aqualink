@@ -7,7 +7,7 @@ export default async function Login({ searchParams }: { searchParams: Search }) 
   const sp = await searchParams;
   return (
     <div style={{ maxWidth: 440 }}>
-      <h1>الدخول إلى AQUANEX</h1>
+      <h1>الدخول إلى AquaLink</h1>
       <p className="meta">نرسل رابط دخول إلى بريدك، دون كلمة مرور. الدخول برقم الهاتف (SMS) يُفعَّل بعد ربط مزوّد الرسائل.</p>
       <Flash ok={sp.sent ? "أُرسل رابط الدخول. افتح بريدك واضغط عليه." : undefined} err={sp.err} />
       <form action={sendLink} className="card" style={{ display: "grid", gap: 12 }}>
