@@ -6,6 +6,17 @@ import { newKidCode } from "@/lib/kidcode";
 import { errorMessage } from "@/lib/i18n";
 import { runRpc } from "@/lib/rpc";
 
+/** Turns a setup or Auth failure into a message the operator can act on (no secrets included). */
+function explain(e: unknown): string {
+  const msg = (e as Error)?.message ?? String(e);
+  console.error("child account error:", msg);
+  if (/SUPABASE_SERVICE_ROLE_KEY is not configured/.test(msg)) return "مفتاح الخادم SUPABASE_SERVICE_ROLE_KEY غير موجود في Vercel (أضفه ثم Redeploy).";
+  if (/invalid api key|invalid jwt|unauthorized|401|not allowed|forbidden/i.test(msg)) return "مفتاح الخادم في Vercel غير صحيح أو حُذف من Supabase. انسخ المفتاح السري الحالي من جديد.";
+  if (/already been registered|already registered|exists/i.test(msg)) return "معرّف الدخول مستعمل من قبل.";
+  if (/email/i.test(msg)) return `رفضت Supabase معرّف الدخول (${msg}).`;
+  return `خطأ من الخادم (${msg.slice(0, 120)}).`;
+}
+
 export type Credentials = { ok: true; name: string; login: string; code: string } | { ok: false; error: string } | null;
 
 /** Creates (or re-keys) the child's app account. The guardian check already happened in the database. */
@@ -38,9 +49,9 @@ export async function registerChild(_: Credentials, form: FormData): Promise<Cre
     const code = await issueAccount({ id: data.child_id, user_id: null, login_id: data.login_id });
     revalidatePath("/guardian");
     return { ok: true, name, login: data.login_id, code };
-  } catch {
+  } catch (e) {
     revalidatePath("/guardian");
-    return { ok: false, error: "سُجّل الطفل لكن تعذّر إنشاء حساب التطبيق. اضغط «رمز دخول جديد» لإعادة المحاولة." };
+    return { ok: false, error: `سُجّل الطفل لكن تعذّر إنشاء حساب التطبيق: ${explain(e)} ثم اضغط «رمز دخول جديد» بجانبه.` };
   }
 }
 
@@ -56,8 +67,8 @@ export async function resetChildCode(_: Credentials, form: FormData): Promise<Cr
     const code = await issueAccount(child);
     if (child.user_id) await supabaseAdmin().auth.admin.signOut(child.user_id).catch(() => undefined); // best effort
     return { ok: true, name: child.full_name, login: child.login_id, code };
-  } catch {
-    return { ok: false, error: "تعذّر توليد رمز جديد، حاول بعد قليل" };
+  } catch (e) {
+    return { ok: false, error: `تعذّر توليد رمز جديد: ${explain(e)}` };
   }
 }
 
